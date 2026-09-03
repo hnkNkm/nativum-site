@@ -17,6 +17,7 @@
       <strong class="site-brand"><img class="site-logo" src="assets/img/icon-64.png" alt="" width="32" height="32"> <span>Nativum</span></strong>
       <a href="#features">特徴</a>
       <a href="#components">コンポーネント</a>
+      <a href="#compat">ブラウザサポート</a>
       <a href="#install">導入</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/hnkNkm/nativum" aria-label="GitHub リポジトリ (外部サイト)">GitHub</a>
@@ -83,7 +84,7 @@
 
     <section id="components" class="nv-container nv-stack-lg" aria-labelledby="components-title" style="padding-block: var(--nv-space-8)">
       <h2 id="components-title">コンポーネント</h2>
-      <p>このページの UI はすべて HTML + nativum.css だけで動作します。ボタン、ダイアログ、ドロップダウン、アコーディオンを実際に操作できます。</p>
+      <p>このページの UI はすべて HTML + nativum.css だけで動作します。ボタン、フォーム、ダイアログ、ドロップダウン、アコーディオンを実際に操作できます。もっと大きな使用例 (ダッシュボード / ログイン / 設定ページ) はリポジトリの <code>examples/</code> にあり、<code>tools/serve.sh</code> でローカル表示できます。</p>
 
       <div class="nv-grid">
         <article class="nv-card nv-stack-sm">
@@ -135,8 +136,8 @@
             Popover API + CSS Anchor Positioning によるメニュー。トリガーをクリックして開閉できます。
           </p>
           <div style="--nv-anchor: --nv-anchor-demo">
-            <button class="nv-dropdown-trigger" popovertarget="demo-menu" aria-haspopup="true">
-              メニューを開く
+            <button class="nv-dropdown-trigger" popovertarget="demo-menu">
+              メニューを開く <span aria-hidden="true">▾</span>
             </button>
             <div id="demo-menu" class="nv-dropdown" popover>
               <div class="nv-stack-sm">
@@ -165,6 +166,30 @@
             </details>
           </div>
         </article>
+        <article class="nv-card nv-stack-sm">
+          <h3>フォームとネイティブ検証</h3>
+          <p class="nv-text-muted">
+            <code>required</code> / <code>type="email"</code> / <code>minlength</code> の検証をブラウザが送信前に実行します。
+            エラー見た目は <code>:user-invalid</code>、サーバー側検証エラーは <code>aria-invalid</code> + <code>.nv-field-error</code> の再レンダリングで表現します。
+          </p>
+          <form method="get" action=".">
+            <div class="nv-field">
+              <label for="demo-email">Email</label>
+              <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="nv-field">
+              <label for="demo-password">Password</label>
+              <input id="demo-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="nv-field nv-cluster">
+              <label><input type="checkbox" name="agree"> 利用規約に同意する</label>
+            </div>
+            <button class="nv-primary" type="submit">送信</button>
+          </form>
+          <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+            未入力・形式エラーの送信はブラウザがブロックします (JavaScript 不要)。このデモの正常送信は同じページを再読込します。実アプリでは <code>method="post"</code> + サーバーアクションへ送信します。
+          </p>
+        </article>
 
         <article class="nv-card nv-stack-sm">
           <h3>テーブル</h3>
@@ -190,6 +215,21 @@
                   <td><span class="nv-badge nv-badge-success">対応</span></td>
                 </tr>
                 <tr>
+                  <th scope="row">Forms</th>
+                  <td>ネイティブ検証 + <code>:user-invalid</code></td>
+                  <td><span class="nv-badge nv-badge-success">対応</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Badge / Notice / Card</th>
+                  <td>意味的 HTML + <code>role="status"</code></td>
+                  <td><span class="nv-badge nv-badge-success">対応</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Layout</th>
+                  <td><code>nv-stack</code> / <code>nv-grid</code> / <code>nv-container</code></td>
+                  <td><span class="nv-badge nv-badge-success">対応</span></td>
+                </tr>
+                <tr>
                   <th scope="row">Tabs</th>
                   <td>—</td>
                   <td><span class="nv-badge nv-badge-danger">非対応</span></td>
@@ -202,6 +242,56 @@
           </p>
         </article>
       </div>
+      <p class="nv-text-muted">
+        各コンポーネントの必須マークアップ・フォールバック動作は
+        <a href="https://github.com/hnkNkm/nativum/tree/main/docs/components">リポジトリの docs/components/</a> に定義されています。
+      </p>
+    </section>
+
+    <section id="compat" class="nv-container nv-stack-lg" aria-labelledby="compat-title" style="padding-block: var(--nv-space-8)">
+      <h2 id="compat-title">ブラウザサポート</h2>
+      <p>
+        Core の CSS primitive (Cascade Layers、<code>:focus-visible</code>、<code>color-scheme</code>、CSS Grid / Flexbox、Custom Properties) は
+        <strong>2022年以降のモダンブラウザ</strong> (Chrome / Edge / Firefox / Safari の最新2世代程度) を前提としています。
+        機能は Core / Enhancement / Experimental の3段階に分類され、非対応環境でもコンテンツと基本操作は失われません。
+      </p>
+      <div class="nv-grid">
+        <article class="nv-card nv-stack-sm">
+          <h3>Core</h3>
+          <p class="nv-text-muted">コンポーネントが成立するための必須 primitive</p>
+          <ul>
+            <li><code>&lt;dialog&gt;</code> / <code>&lt;dialog open&gt;</code></li>
+            <li>Popover API (<code>[popover]</code> / <code>popovertarget</code>)</li>
+            <li><code>&lt;details&gt;</code> の <code>name</code> 排他グループ</li>
+            <li>ネイティブフォーム検証 + <code>:user-invalid</code></li>
+          </ul>
+        </article>
+        <article class="nv-card nv-stack-sm">
+          <h3>Enhancement</h3>
+          <p class="nv-text-muted">あれば改善されるが、なくても動作する</p>
+          <ul>
+            <li><code>command</code> / <code>commandfor</code> (Invoker Commands)</li>
+            <li><code>@starting-style</code> / discrete transition</li>
+            <li>CSS Anchor Positioning</li>
+            <li><code>light-dark()</code> / <code>accent-color</code></li>
+          </ul>
+        </article>
+        <article class="nv-card nv-stack-sm">
+          <h3>Experimental</h3>
+          <p class="nv-text-muted">明示的 opt-in のみで有効</p>
+          <ul>
+            <li>cross-document View Transitions (Core では既定で無効)</li>
+          </ul>
+          <p class="nv-text-muted">motion はすべて <code>prefers-reduced-motion</code> を尊重します。</p>
+        </article>
+      </div>
+      <div class="nv-notice nv-notice-warning" role="status">
+        <strong>Invoker Commands について</strong>:
+        <code>command</code> / <code>commandfor</code> は Baseline Newly Available (2025-12-12、Chrome 135 / Firefox 144 / Safari 26.2 以降) で、
+        Core CSS より新しい機能です。このページのダイアログを開閉するボタンは非対応ブラウザでは動作しませんが、
+        実アプリでは <code>&lt;dialog open&gt;</code> のサーバーレンダリング + ページ内フォームへフォールバックします (フォールバックに JS は使いません)。
+        詳細は <a href="https://github.com/hnkNkm/nativum/blob/main/docs/browser-policy.md">docs/browser-policy.md</a> を参照してください。
+      </div>
     </section>
 
     <section id="install" class="nv-container nv-stack-lg" aria-labelledby="install-title" style="padding-block: var(--nv-space-8)">
@@ -212,10 +302,25 @@
         <li>サイトの静的アセットとして配置する</li>
         <li>HTML に <code>&lt;link&gt;</code> で読み込む</li>
       </ol>
+      <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+        GitHub Release には <code>SHA256SUMS</code> が含まれるので、取得後に検証してください。
+        本サイトは Nix flake で nativum を rev 固定 (v0.1.0 以降の修正を含む <code>main</code>) し、Release と同一の <code>dist/nativum.css</code> を合成しています。
+      </p>
       <pre><code>&lt;link rel="stylesheet" href="assets/css/nativum.css"&gt;</code></pre>
       <div class="nv-notice nv-notice-info" role="status">
         ホスト側の JavaScript (React など) は禁止されません。Nativum は JavaScript を「要求しない」だけです。
       </div>
+    </section>
+
+    <section id="agents" class="nv-container nv-stack-lg" aria-labelledby="agents-title" style="padding-block: var(--nv-space-8)">
+      <h2 id="agents-title">AI Agent</h2>
+      <p>
+        Nativum は AI コーディングエージェントを正式な利用者として扱います。リポジトリには公式 Agent Skill
+        <code>nativum-ui</code> が同梱されており、components / patterns / anti-patterns / compatibility / security の
+        reference に基づいて、エージェントが nv-* クラスとネイティブ primitive だけのセマンティックな HTML を生成できます。
+      </p>
+      <pre><code>cp -r skills/nativum-ui ~/.config/opencode/skills/  # 例: opencode</code></pre>
+      <p class="nv-text-muted">Skill の詳細: <a href="https://github.com/hnkNkm/nativum/tree/main/skills/nativum-ui">skills/nativum-ui/SKILL.md</a></p>
     </section>
 
     <section id="faq" class="nv-container nv-stack-lg" aria-labelledby="faq-title" style="padding-block: var(--nv-space-8)">
@@ -245,6 +350,14 @@
           <summary>ライセンスは何ですか?</summary>
           <p>MIT です。商用利用を含め自由に利用できます。</p>
         </details>
+        <details name="faq">
+          <summary>どのブラウザをサポートしていますか?</summary>
+          <p>2022年以降のモダンブラウザ (Chrome / Edge / Firefox / Safari の最新2世代程度) を前提としています。機能は Core / Enhancement / Experimental に分類され、詳細は <a href="#compat">ブラウザサポート</a> の節と docs/browser-policy.md にまとめています。</p>
+        </details>
+        <details name="faq">
+          <summary>セキュリティ上の問題はどう報告しますか?</summary>
+          <p>public issue では報告せず、リポジトリの Private Vulnerability Reporting (Security タブ → Report a vulnerability) から報告してください。契約 (実行時依存グラフゼロ・install hook なし・remote runtime asset なし・telemetry ゼロ) の充足は <code>tools/verify.sh</code> で機械検査できます。</p>
+        </details>
       </div>
     </section>
   </main>
@@ -253,12 +366,13 @@
     <hr>
     <div class="nv-cluster-between nv-cluster">
       <p class="nv-text-muted" style="margin-block-end: 0">
-        Nativum 0.1.0 — Modern UI, by the Web Platform. &copy; 2026
+        Nativum — Modern UI, by the Web Platform. &copy; 2026
       </p>
       <nav aria-label="フッターナビゲーション">
         <div class="nv-cluster">
           <a href="https://github.com/hnkNkm/nativum">GitHub</a>
           <a href="https://github.com/hnkNkm/nativum/blob/main/LICENSE">MIT License</a>
+          <a href="https://github.com/hnkNkm/nativum/blob/main/docs/SECURITY.md">Security</a>
         </div>
       </nav>
     </div>

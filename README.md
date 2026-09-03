@@ -16,7 +16,7 @@ serve.sh                       # ローカル確認用サーバー
 .github/workflows/pages.yml    # GitHub Pages デプロイ (Nix build → upload)
 ```
 
-`nativum.css` はリポジトリにコミットせず、**公式 Release (v0.1.0) を Nix flake input として固定参照**します。ビルド時に input のソースに含まれる `dist/nativum.css` (Release と SHA256 一致) を `public/` に合成します。
+`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input として rev 固定**します。現在は v0.1.0 (唯一のリリースタグ) 以降に main へマージされた修正群 (nv-stack-* 単独使用、`data-theme` のトークン割当、`[popover]` motion、リンクスコープ、table / forms 修正) を取り込むため `origin/main` の rev ピンです。ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
 
 ## 開発
 
@@ -36,10 +36,11 @@ nix build                # result/ にサイト一式 (nativum.css 込み) が�
 
 ## nativum.css の更新
 
-Nativum の新バージョンが出たら、flake.nix の input タグを上げて lock を更新するだけです。
+Nativum 側に変更があったら、flake.nix の input rev を上げ、lock を更新するだけです。
+v0.2.0 がタグ付されたら、rev ピンをタグピン (`github:hnkNkm/nativum/v0.2.0`) へ戻してください。
 
 ```sh
-# flake.nix:  nativum.url = "github:hnkNkm/nativum/v0.2.0"; に変更
+# flake.nix:  nativum.url = "github:hnkNkm/nativum/<rev または タグ>"; に変更
 nix flake update nativum
 nix build    # SHA256 は lock が保証
 ```
@@ -59,6 +60,6 @@ gh repo create nativum-site --public --source=. --push
 
 ## 動作確認のポイント
 
-- `./serve.sh` → ブラウザで `http://localhost:8000` (ダイアログ / ドロップダウン / アコーディオンを操作)
+- `./serve.sh` → ブラウザで `http://localhost:8000` (ダイアログ / ドロップダウン / アコーディオン / ネイティブフォーム検証を操作)
 - CSS を無効化しても全コンテンツが読めること (Nativum の最重要検証)
 - `nix flake check` で flake の整合確認
