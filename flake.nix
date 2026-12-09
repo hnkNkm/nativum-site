@@ -37,9 +37,10 @@
 
         apps.serve = {
           type = "app";
+          # Upstream nativum 1cf55ff (fix #47) に倣い localhost 限定バインド。
           program = toString (pkgs.writeShellScript "nativum-site-serve" ''
             cd ${self.packages.${system}.default}
-            exec ${pkgs.python3}/bin/python3 -m http.server "''${1:-8000}"
+            exec ${pkgs.python3}/bin/python3 -m http.server --bind 127.0.0.1 "''${1:-8000}"
           '');
         };
 

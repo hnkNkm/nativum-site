@@ -10,7 +10,9 @@ public/
 ├── index.html                 # サイト本体 (1ページ)
 └── assets/
     ├── css/site.css           # トークン上書き + サイト固有スタイルのみ
-    └── img/favicon.svg
+    └── img/
+        ├── icon-32.png        # favicon (32px)
+        └── icon-64.png        # ヘッダーロゴ (32px 表示 / 2x)
 flake.nix                      # nativum を flake input として参照し CSS を組み立て
 serve.sh                       # ローカル確認用サーバー
 .github/workflows/pages.yml    # GitHub Pages デプロイ (Nix build → upload)
