@@ -16,7 +16,7 @@ serve.sh                       # ローカル確認用サーバー
 .github/workflows/pages.yml    # GitHub Pages デプロイ (Nix build → upload)
 ```
 
-`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input として rev 固定**します。現在は v0.1.0 (唯一のリリースタグ) 以降に main へマージされた修正群 (nv-stack-* 単独使用、`data-theme` のトークン割当、`[popover]` motion、リンクスコープ、table / forms 修正) を取り込むため `origin/main` の rev ピンです。ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
+`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input としてバージョン固定**します。現在は公式リリース Nativum v0.2.0 のタグ (`github:hnkNkm/nativum/v0.2.0`) に固定し、ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
 
 ## 開発
 
@@ -36,11 +36,10 @@ nix build                # result/ にサイト一式 (nativum.css 込み) が�
 
 ## nativum.css の更新
 
-Nativum 側に変更があったら、flake.nix の input rev を上げ、lock を更新するだけです。
-v0.2.0 がタグ付されたら、rev ピンをタグピン (`github:hnkNkm/nativum/v0.2.0`) へ戻してください。
+新しい Nativum バージョンへ上げるときは、flake.nix の input タグを上げ、lock を更新してビルドし直します。
 
 ```sh
-# flake.nix:  nativum.url = "github:hnkNkm/nativum/<rev または タグ>"; に変更
+# flake.nix:  nativum.url = "github:hnkNkm/nativum/vX.Y.Z"; に変更
 nix flake update nativum
 nix build    # SHA256 は lock が保証
 ```
