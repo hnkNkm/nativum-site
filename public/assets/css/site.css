@@ -86,3 +86,161 @@
   /* カード幅が狭いデスクトップでも、セルの内容を保ったまま表を収める。 */
   padding-inline: var(--nv-space-2);
 }
+
+/* --- Hero CTA (workstream A): <a> をボタンの見た目にする --- */
+/* Nativum のボタン装飾は button/input 要素にのみ適用されるため、
+   ナビゲーション意味を保ったまま <a> に同等の重みを付ける専用クラス。 */
+.site-hero-ctas {
+  justify-content: center;
+}
+
+.site-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nv-space-2);
+  min-height: var(--nv-control-height-lg);
+  padding: var(--nv-space-2) var(--nv-space-6);
+  font-size: var(--nv-font-size-md);
+  font-weight: var(--nv-font-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  border: var(--nv-border-width) solid transparent;
+  border-radius: var(--nv-radius-md);
+  cursor: pointer;
+}
+
+.site-cta-primary {
+  background-color: var(--nv-color-primary);
+  border-color: var(--nv-color-primary);
+  color: var(--nv-color-on-primary);
+}
+
+.site-cta-primary:hover {
+  background-color: var(--nv-color-primary-hover);
+  border-color: var(--nv-color-primary-hover);
+  color: var(--nv-color-on-primary);
+}
+
+.site-cta-primary:active {
+  background-color: var(--nv-color-primary-active);
+  border-color: var(--nv-color-primary-active);
+  color: var(--nv-color-on-primary);
+}
+
+.site-cta-ghost {
+  background-color: var(--nv-color-surface);
+  border-color: var(--nv-color-border-strong);
+  color: var(--nv-color-text);
+}
+
+.site-cta-ghost:hover {
+  background-color: var(--nv-color-subtle);
+  color: var(--nv-color-text);
+}
+
+.site-cta-ghost:active {
+  background-color: var(--nv-color-border);
+  color: var(--nv-color-text);
+}
+
+.site-cta:focus-visible {
+  outline: var(--nv-focus-ring-width) solid var(--nv-color-primary);
+  outline-offset: var(--nv-focus-ring-offset);
+}
+
+/* --- Header nav (workstream A): JSなし overflow メニュー --- */
+/* ブランド + 3コアリンクを常時インライン表示し、残り4件は
+   <details> のドロップダウンに収めて 390px でも最大2行に抑える。 */
+.site-header-nav {
+  flex-wrap: wrap;
+}
+
+.site-nav-more {
+  position: relative;
+  margin-block-end: 0;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.site-nav-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-space-1);
+  padding: var(--nv-space-2) var(--nv-space-3);
+  font-size: var(--nv-font-size-sm);
+  font-weight: var(--nv-font-weight-medium);
+  color: var(--nv-color-text);
+  white-space: nowrap;
+  border-radius: var(--nv-radius-md);
+}
+
+.site-nav-more summary:hover {
+  background-color: var(--nv-color-subtle);
+  color: var(--nv-color-text);
+}
+
+.site-nav-more summary:focus-visible {
+  outline: var(--nv-focus-ring-width) solid var(--nv-color-primary);
+  outline-offset: var(--nv-focus-ring-offset);
+}
+
+.site-nav-more[open] > summary {
+  border-block-end: none;
+  background-color: var(--nv-color-subtle);
+}
+
+.site-nav-more-menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--nv-space-2));
+  inset-inline-end: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nv-space-1);
+  min-width: 12rem;
+  padding: var(--nv-space-1);
+  background-color: var(--nv-color-surface);
+  border: var(--nv-border-width) solid var(--nv-color-border);
+  border-radius: var(--nv-radius-md);
+  box-shadow: var(--nv-shadow-md);
+}
+
+/* 狭幅では <details> が行左端側に来るため、メニューを左基準にして
+   ビューポート左へのはみ出しを防ぐ。広幅では右基準のまま。 */
+@media (max-width: 40rem) {
+  .site-nav-more-menu {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+}
+
+.site-nav-more-menu a {
+  display: flex;
+  align-items: center;
+  min-height: var(--nv-control-height);
+  padding: var(--nv-space-2) var(--nv-space-3);
+  font-size: var(--nv-font-size-sm);
+  font-weight: var(--nv-font-weight-medium);
+  color: var(--nv-color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--nv-radius-md);
+}
+
+.site-nav-more-menu a:hover {
+  background-color: var(--nv-color-subtle);
+  color: var(--nv-color-text);
+}
+
+/* 遷移は reduced-motion 配慮のため no-preference 時のみ */
+@media (prefers-reduced-motion: no-preference) {
+  .site-cta,
+  .site-nav-more summary,
+  .site-nav-more-menu a {
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--nv-duration-fast);
+    transition-timing-function: var(--nv-ease-standard);
+  }
+}
