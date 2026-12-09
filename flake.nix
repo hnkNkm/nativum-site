@@ -4,9 +4,9 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    # 公式リリース v0.2.0 のタグへ固定し、配布される dist/nativum.css を取り込む。
+    # 公式リリース v0.2.1 のタグへ固定し、配布される dist/nativum.css を取り込む。
     # 新しいバージョンへ上げるときはタグを書き換えて `nix flake update nativum`。
-    nativum.url = "github:hnkNkm/nativum/v0.2.0";
+    nativum.url = "github:hnkNkm/nativum/v0.2.1";
   };
 
   outputs = { self, nixpkgs, flake-utils, nativum }:
