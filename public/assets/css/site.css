@@ -216,6 +216,23 @@
   }
 }
 
+/* 320px 前後では <details> 自体が右寄りに折り返すため、トリガー基準の
+   左寄せではメニューが右へはみ出す。狭幅のみナビ基準の右寄せへ切り替える。 */
+@media (max-width: 22rem) {
+  .site-header-nav {
+    position: relative;
+  }
+
+  .site-nav-more {
+    position: static;
+  }
+
+  .site-nav-more-menu {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
 .site-nav-more-menu a {
   display: flex;
   align-items: center;
