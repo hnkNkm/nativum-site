@@ -19,6 +19,7 @@
       <a href="#components">コンポーネント</a>
       <a href="#compat">ブラウザサポート</a>
       <a href="#install">導入</a>
+      <a href="#agents">AI Agent</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/hnkNkm/nativum" aria-label="GitHub リポジトリ (外部サイト)">GitHub</a>
     </nav>
@@ -84,7 +85,7 @@
 
     <section id="components" class="nv-container nv-stack-lg" aria-labelledby="components-title" style="padding-block: var(--nv-space-8)">
       <h2 id="components-title">コンポーネント</h2>
-      <p>このページの UI はすべて HTML + nativum.css だけで動作します。ボタン、フォーム、ダイアログ、ドロップダウン、アコーディオンを実際に操作できます。もっと大きな使用例 (ダッシュボード / ログイン / 設定ページ) はリポジトリの <code>examples/</code> にあり、<code>tools/serve.sh</code> でローカル表示できます。</p>
+      <p>このページの UI はすべて HTML + nativum.css だけで動作します。ボタン、フォーム、ダイアログ、ドロップダウン、ナビゲーション、ポップオーバー、アコーディオンを実際に操作できます。もっと大きな使用例はリポジトリの <code>examples/</code> にあり、ダッシュボードのほか、<a href="https://github.com/hnkNkm/nativum/blob/v0.2.0/examples/login.html">ログイン</a> / <a href="https://github.com/hnkNkm/nativum/blob/v0.2.0/examples/settings.html">設定ページ</a> / <a href="https://github.com/hnkNkm/nativum/blob/v0.2.0/examples/popover.html">ポップオーバー</a> の参照実装 (v0.2.0 タグ固定) も用意されています。クローンして <code>tools/serve.sh</code> を実行するとすべてローカル表示できます。</p>
 
       <div class="nv-grid">
         <article class="nv-card nv-stack-sm">
@@ -93,6 +94,7 @@
             <button>Default</button>
             <button class="nv-primary">Primary</button>
             <button disabled>Disabled</button>
+            <button class="nv-danger" type="button">Danger</button>
           </div>
           <div class="nv-cluster">
             <span class="nv-badge">Neutral</span>
@@ -108,6 +110,7 @@
           <div class="nv-notice nv-notice-info" role="status">情報を伝える通知です。</div>
           <div class="nv-notice nv-notice-success" role="status">操作が正常に完了しました。</div>
           <div class="nv-notice nv-notice-warning" role="status">セッションがまもなく失効します。</div>
+          <div class="nv-notice nv-notice-danger" role="alert">障害が発生しています。</div>
         </article>
 
         <article class="nv-card nv-stack-sm">
@@ -128,6 +131,23 @@
               <button commandfor="demo-dialog" command="close">閉じる</button>
             </footer>
           </dialog>
+          <p class="nv-text-muted">
+            状態変更を伴う確認ダイアログは、サーバーアクションと組み合わせます (<code>method="dialog"</code> はサーバーへ送信されません)。状態変更は <code>method="post"</code> + サーバー再レンダリングが原則です。詳細は <a href="https://github.com/hnkNkm/nativum/blob/v0.2.0/docs/patterns/server-actions.md">docs/patterns/server-actions.md</a> を参照してください。
+          </p>
+          <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+            <code>method="dialog"</code> で閉じた際に <code>dialog.returnValue</code> へ渡るのは、クリックした submitter ボタンの <code>value</code> だけです。フォーム内の入力値は自動では入らず、読み取りはホスト アプリ側の <code>FormData</code> 等の責務 (Nativum の範囲外) です。またフォームはダイアログの子孫に置いてください (直近の dialog 祖先が閉じられるため)。
+          </p>
+          <pre><code>&lt;button commandfor="confirm" command="show-modal"&gt;削除する&lt;/button&gt;
+
+&lt;dialog id="confirm"&gt;
+  &lt;header&gt;&lt;h2&gt;プロジェクトを削除しますか?&lt;/h2&gt;&lt;/header&gt;
+  &lt;p&gt;この操作は取り消せません。&lt;/p&gt;
+  &lt;footer&gt;
+    &lt;button commandfor="confirm" command="close"&gt;キャンセル&lt;/button&gt;
+    &lt;button class="nv-danger" type="submit" form="delete-form" name="action" value="delete"&gt;削除する&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;
+&lt;form method="post" action="/projects/delete" id="delete-form" hidden&gt;&lt;/form&gt;</code></pre>
         </article>
 
         <article class="nv-card nv-stack-sm">
@@ -147,6 +167,33 @@
               </div>
             </div>
           </div>
+          <div style="--nv-anchor: --nv-anchor-demo-end">
+            <button class="nv-dropdown-trigger" popovertarget="demo-menu-end" type="button">
+              右寄せメニュー <span aria-hidden="true">▾</span>
+            </button>
+            <div id="demo-menu-end" class="nv-dropdown nv-dropdown-end" popover>
+              <div class="nv-stack-sm">
+                <a href="#components">コンポーネント</a>
+                <a href="#compat">ブラウザサポート</a>
+                <a href="#faq">FAQ</a>
+              </div>
+            </div>
+          </div>
+          <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+            <code>nv-dropdown-end</code> はトリガーの右端に揃える変例です。
+          </p>
+        </article>
+
+        <article class="nv-card nv-stack-sm">
+          <h3>ポップオーバー</h3>
+          <p class="nv-text-muted">
+            Popover API の単独表示。Esc と外側クリックでの light dismiss はブラウザが担当し、JS は不要です。
+          </p>
+          <button popovertarget="demo-tips" type="button">ヒントを表示</button>
+          <div id="demo-tips" popover>
+            <p>補足説明をフロー内の実コンテンツとして置き、非対応環境でも読めるようにします。</p>
+            <button popovertarget="demo-tips" popovertargetaction="hide" type="button">閉じる</button>
+          </div>
         </article>
 
         <article class="nv-card nv-stack-sm">
@@ -165,17 +212,66 @@
               <p>React / Vue / Astro などからも class を付けるだけで利用できます。</p>
             </details>
           </div>
+          <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+            上のデモは <code>name</code> なしなので複数同時=open できます。1つだけ開く排他的アコーディオンは、同じ <code>name</code> を付けた <code>&lt;details&gt;</code> グループでブラウザのネイティブ動作として実現します (このページ下部の FAQ は <code>name="faq"</code> の排他グループです)。
+          </p>
+          <div class="nv-accordion">
+            <details name="demo-exclusive" open>
+              <summary>排他デモ: General</summary>
+              <p>ほかを開くとこれは自動で閉じます。</p>
+            </details>
+            <details name="demo-exclusive">
+              <summary>排他デモ: Security</summary>
+              <p>JavaScript で <code>open</code> を付け外ししません。</p>
+            </details>
+            <details name="demo-exclusive">
+              <summary>排他デモ: Billing</summary>
+              <p>非対応の古い環境では独立した disclosure として動作します。</p>
+            </details>
+          </div>
+        </article>
+
+        <article class="nv-card nv-stack-sm">
+          <h3>ナビゲーション</h3>
+          <p class="nv-text-muted">
+            パンくずリスト・ページネーション・ツールバーは、いずれも <code>&lt;nav&gt;</code> + <code>aria-label</code> で領域をグループ化し、ランドマークとして公開します。
+          </p>
+          <nav aria-label="Breadcrumbデモ">
+            <ol class="nv-breadcrumb">
+              <li><a href="#features">設計原則</a></li>
+              <li><a href="#components">コンポーネント</a></li>
+              <li aria-current="page">ナビゲーション</li>
+            </ol>
+          </nav>
+          <nav aria-label="Paginationデモ">
+            <ul class="nv-pagination">
+              <li><a href="#features">← 前へ</a></li>
+              <li><a href="#components">1</a></li>
+              <li><span aria-current="page">2</span></li>
+              <li><a href="#install">3</a></li>
+              <li><a href="#install">次へ →</a></li>
+            </ul>
+          </nav>
+          <nav class="nv-toolbar" aria-label="ツールバーデモ">
+            <button class="nv-primary" type="button">新規作成</button>
+            <button type="button">書き出す</button>
+          </nav>
+          <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+            ツールバーには <code>role="toolbar"</code> をあえて付けません。JS によるローテーション操作を提供しないため、<code>&lt;nav&gt;</code> + <code>aria-label</code> によるネイティブなグループ化にとどめます。
+          </p>
         </article>
         <article class="nv-card nv-stack-sm">
           <h3>フォームとネイティブ検証</h3>
           <p class="nv-text-muted">
             <code>required</code> / <code>type="email"</code> / <code>minlength</code> の検証をブラウザが送信前に実行します。
             エラー見た目は <code>:user-invalid</code>、サーバー側検証エラーは <code>aria-invalid</code> + <code>.nv-field-error</code> の再レンダリングで表現します。
+            補足説明は <code>.nv-field-hint</code>、静的なエラー表示は <code>.nv-field-error</code> を入力欄直下に配置するマークアップで表します。
           </p>
           <form method="get" action=".">
             <div class="nv-field">
               <label for="demo-email">Email</label>
-              <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="demo-email-hint">
+              <span class="nv-field-hint" id="demo-email-hint">アカウントに紐づくアドレスを入力してください。</span>
             </div>
             <div class="nv-field">
               <label for="demo-password">Password</label>
@@ -183,6 +279,35 @@
             </div>
             <div class="nv-field nv-cluster">
               <label><input type="checkbox" name="agree"> 利用規約に同意する</label>
+            </div>
+            <fieldset>
+              <legend>アカウントタイプ</legend>
+              <div class="nv-stack-sm">
+                <label><input type="radio" name="type" value="personal" checked> Personal</label>
+                <label><input type="radio" name="type" value="business"> Business</label>
+              </div>
+            </fieldset>
+            <div class="nv-field">
+              <label for="demo-bio">自己紹介</label>
+              <textarea id="demo-bio" name="bio" rows="3" maxlength="200" aria-describedby="demo-bio-hint" placeholder="200 文字まで"></textarea>
+              <span class="nv-field-hint" id="demo-bio-hint"><code>&lt;textarea&gt;</code> / <code>range</code> / <code>meter</code> / 日時系 <code>type</code> もネイティブのままスタイルされます。</span>
+            </div>
+            <div class="nv-field">
+              <label for="demo-plan">プラン</label>
+              <select id="demo-plan" name="plan">
+                <option>Free</option>
+                <option selected>Pro</option>
+                <option>Enterprise</option>
+              </select>
+            </div>
+            <div class="nv-field">
+              <label for="demo-server-email">Email（サーバー検証エラー再現）</label>
+              <input id="demo-server-email" name="server_email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="demo-server-email-error">
+              <span class="nv-field-error" id="demo-server-email-error">このメールアドレスは既に登録されています。</span>
+            </div>
+            <div class="nv-field">
+              <label for="demo-upload">進捗</label>
+              <progress id="demo-upload" max="100" value="65">65%</progress>
             </div>
             <button class="nv-primary" type="submit">送信</button>
           </form>
@@ -220,6 +345,11 @@
                   <td><span class="nv-badge nv-badge-success">対応</span></td>
                 </tr>
                 <tr>
+                  <th scope="row">Navigation</th>
+                  <td><code>nv-breadcrumb</code> / <code>nv-pagination</code> / <code>nv-toolbar</code></td>
+                  <td><span class="nv-badge nv-badge-success">対応</span></td>
+                </tr>
+                <tr>
                   <th scope="row">Badge / Notice / Card</th>
                   <td>意味的 HTML + <code>role="status"</code></td>
                   <td><span class="nv-badge nv-badge-success">対応</span></td>
@@ -240,6 +370,18 @@
           <p class="nv-text-muted">
             Tabs はネイティブに実現できないため提供しません。radio hack などの CSS hack で再現しない方針です。
           </p>
+        </article>
+        <article class="nv-card nv-stack-sm">
+          <h3>レイアウト</h3>
+          <p class="nv-text-muted">このページ自体がレイアウトプリミティブの組み合わせです。ユーティリティ framework ではなく、頻出パターンのみの少数クラスとして提供します。</p>
+          <ul>
+            <li><code>nv-stack</code> / <code>nv-stack-sm</code> / <code>nv-stack-lg</code> — 単独で縦スタックを作る (gap は標準 / 狭め / 広め)</li>
+            <li><code>nv-cluster</code> — 折り返しありの横並び (<code>flex-wrap</code> + <code>gap</code>)</li>
+            <li><code>nv-cluster-between</code> / <code>nv-cluster-end</code> — <code>justify-content</code> だけを切り替える修飾クラス。<code>nv-cluster</code> を含む任意の flex コンテナ (<code>nv-nav</code> など) と併用できる。このフッターも <code>nv-cluster nv-cluster-between</code> の組み合わせ</li>
+            <li><code>nv-grid</code> — 最小列幅ベースのレスポンシブグリッド。<code>style="--nv-grid-min: 22rem"</code> のように上書きして列幅を調整できる</li>
+            <li><code>nv-container</code> / <code>nv-container-narrow</code> — 中央寄せのコンテンツ幅 (既定 64rem / 狭幅 40rem)</li>
+            <li>ユーティリティ: <code>nv-text-muted</code> / <code>nv-text-center</code> / <code>nv-visually-hidden</code></li>
+          </ul>
         </article>
       </div>
       <p class="nv-text-muted">
@@ -285,6 +427,9 @@
           <p class="nv-text-muted">motion はすべて <code>prefers-reduced-motion</code> を尊重します。</p>
         </article>
       </div>
+      <p class="nv-text-muted">
+        <code>dist/nativum.css</code> は <code>@media (forced-colors: active)</code> による Windows ハイコントラスト モード向けの色・境界の調整を内蔵しています。追加のマークアップや class 指定は不要です。
+      </p>
       <div class="nv-notice nv-notice-warning" role="status">
         <strong>Invoker Commands について</strong>:
         <code>command</code> / <code>commandfor</code> は Baseline Newly Available (2025-12-12、Chrome 135 / Firefox 144 / Safari 26.2 以降) で、
@@ -292,11 +437,27 @@
         実アプリでは <code>&lt;dialog open&gt;</code> のサーバーレンダリング + ページ内フォームへフォールバックします (フォールバックに JS は使いません)。
         詳細は <a href="https://github.com/hnkNkm/nativum/blob/main/docs/browser-policy.md">docs/browser-policy.md</a> を参照してください。
       </div>
+      <p class="nv-text-muted">
+        Invoker Commands 非対応環境では、サーバー側で <code>open</code> を付けてレンダリングし、操作をページ内の通常フォームへ置き換えます (JS 不要)。docs/components/dialog.md に基づく最小構成:
+      </p>
+      <pre><code>&lt;!-- commandfor 非対応環境: サーバー側で open を付けてレンダリングし、操作をページ内の通常フォームへ置き換える --&gt;
+&lt;dialog id="settings" open&gt;
+  &lt;header&gt;&lt;h2&gt;Settings&lt;/h2&gt;&lt;/header&gt;
+  &lt;form method="post" action="/settings" id="settings-form"&gt;
+    &lt;div class="nv-field"&gt;
+      &lt;label for="s-name"&gt;Display name&lt;/label&gt;
+      &lt;input id="s-name" name="name" type="text" required&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+  &lt;footer&gt;
+    &lt;button type="submit" form="settings-form" class="nv-primary"&gt;Save&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/dialog&gt;</code></pre>
     </section>
 
     <section id="install" class="nv-container nv-stack-lg" aria-labelledby="install-title" style="padding-block: var(--nv-space-8)">
       <h2 id="install-title">導入</h2>
-      <p><code>nativum.css</code> を読み込むだけです。ビルドステップもインストールスクリプトもありません。</p>
+      <p><code>nativum.css</code> を読み込むだけです。ビルドステップもインストールスクリプトもありません。現行リリースは <strong>v0.2.0</strong> で、公式の配布チャネルは <a href="https://github.com/hnkNkm/nativum/releases">GitHub Releases</a> (<code>nativum.css</code> と <code>SHA256SUMS</code>) のみです。npm / JSR 等のパッケージはまだ発行されていませんが、取得した CSS を自分で vendoring することは自由にできます。</p>
       <ol>
         <li>Release から <code>nativum.css</code> を取得する (git clone / vendoring / npm など、配布方法は自由)</li>
         <li>サイトの静的アセットとして配置する</li>
@@ -306,6 +467,7 @@
         GitHub Release には <code>SHA256SUMS</code> が含まれるので、取得後に検証してください。
         本サイトは Nix flake で nativum v0.2.0 のタグ (<code>github:hnkNkm/nativum/v0.2.0</code>) に固定し、Release と同一の <code>dist/nativum.css</code> を合成しています。
       </p>
+      <pre><code>shasum -a 256 -c SHA256SUMS  # Linux では sha256sum -c SHA256SUMS</code></pre>
       <pre><code>&lt;link rel="stylesheet" href="assets/css/nativum.css"&gt;</code></pre>
       <div class="nv-notice nv-notice-info" role="status">
         ホスト側の JavaScript (React など) は禁止されません。Nativum は JavaScript を「要求しない」だけです。
@@ -344,7 +506,7 @@
         </details>
         <details name="faq">
           <summary>ダークモードには対応していますか?</summary>
-          <p>対応しています。OS の設定に合わせて light / dark を自動切替します。サーバー側で <code>data-theme</code> 属性を使って明示的に強制することもできます。</p>
+          <p>対応しています。OS の設定に合わせて light / dark を自動切替します。サーバー側で <code>data-theme</code> 属性を使って明示的に強制することもできます。たとえば <code>&lt;html lang="ja" data-theme="dark"&gt;</code> のように指定します。この指定では <code>color-scheme</code> だけでなく、色トークン (<code>--nv-color-*</code>) と影・セレクトアイコンのトークン (<code>--nv-shadow-*</code> / <code>--nv-select-icon</code>) の一式が <code>:root</code> に割り当てられるため、<code>light-dark()</code> 非対応のブラウザでも明示的なテーマ指定がそのまま機能します。<code>data-theme="light"</code> を付ければ、OS が dark 設定でもライト配色を強制できます。サーバー側レンダリングで明示的にテーマを強制でき、クライアント側トグルはホストアプリの責務のため提供しません。</p>
         </details>
         <details name="faq">
           <summary>ライセンスは何ですか?</summary>
