@@ -18,7 +18,7 @@ serve.sh                       # ローカル確認用サーバー
 .github/workflows/pages.yml    # GitHub Pages デプロイ (Nix build → upload)
 ```
 
-`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input としてバージョン固定**します。現在は公式リリース Nativum v0.2.1 のタグ (`github:hnkNkm/nativum/v0.2.1`) に固定し、ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
+`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input としてバージョン固定**します。現在は公式リリース Nativum v0.3.0 のタグ (`github:hnkNkm/nativum/v0.3.0`) に固定し、ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
 
 ## 開発
 

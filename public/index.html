@@ -90,7 +90,7 @@
 
     <section id="components" class="nv-container nv-stack-lg" aria-labelledby="components-title" style="padding-block: var(--nv-space-8)">
       <h2 id="components-title">コンポーネント</h2>
-      <p>このページの UI はすべて HTML + nativum.css だけで動作します。ボタン、フォーム、ダイアログ、ドロップダウン、ナビゲーション、ポップオーバー、アコーディオンを実際に操作できます。もっと大きな使用例はリポジトリの <code>examples/</code> にあり、ダッシュボードのほか、<a href="https://github.com/hnkNkm/nativum/blob/v0.2.1/examples/login.html">ログイン</a> / <a href="https://github.com/hnkNkm/nativum/blob/v0.2.1/examples/settings.html">設定ページ</a> / <a href="https://github.com/hnkNkm/nativum/blob/v0.2.1/examples/popover.html">ポップオーバー</a> の参照実装 (v0.2.1 タグ固定) も用意されています。クローンして <code>tools/serve.sh</code> を実行するとすべてローカル表示できます。</p>
+      <p>このページの UI はすべて HTML + nativum.css だけで動作します。ボタン、フォーム、ダイアログ、ドロップダウン、ナビゲーション、ポップオーバー、アコーディオンを実際に操作できます。もっと大きな使用例はリポジトリの <code>examples/</code> にあり、ダッシュボードのほか、<a href="https://github.com/hnkNkm/nativum/blob/v0.3.0/examples/login.html">ログイン</a> / <a href="https://github.com/hnkNkm/nativum/blob/v0.3.0/examples/settings.html">設定ページ</a> / <a href="https://github.com/hnkNkm/nativum/blob/v0.3.0/examples/popover.html">ポップオーバー</a> の参照実装 (v0.3.0 タグ固定) も用意されています。クローンして <code>tools/serve.sh</code> を実行するとすべてローカル表示できます。</p>
 
       <div class="nv-grid">
         <article class="nv-card nv-stack-sm">
@@ -137,7 +137,7 @@
             </footer>
           </dialog>
           <p class="nv-text-muted">
-            状態変更を伴う確認ダイアログは、サーバーアクションと組み合わせます (<code>method="dialog"</code> はサーバーへ送信されません)。状態変更は <code>method="post"</code> + サーバー再レンダリングが原則です。詳細は <a href="https://github.com/hnkNkm/nativum/blob/v0.2.1/docs/patterns/server-actions.md">docs/patterns/server-actions.md</a> を参照してください。
+            状態変更を伴う確認ダイアログは、サーバーアクションと組み合わせます (<code>method="dialog"</code> はサーバーへ送信されません)。状態変更は <code>method="post"</code> + サーバー再レンダリングが原則です。詳細は <a href="https://github.com/hnkNkm/nativum/blob/v0.3.0/docs/patterns/server-actions.md">docs/patterns/server-actions.md</a> を参照してください。
           </p>
           <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
             <code>method="dialog"</code> で閉じた際に <code>dialog.returnValue</code> へ渡るのは、クリックした submitter ボタンの <code>value</code> だけです。フォーム内の入力値は自動では入らず、読み取りはホスト アプリ側の <code>FormData</code> 等の責務 (Nativum の範囲外) です。またフォームはダイアログの子孫に置いてください (直近の dialog 祖先が閉じられるため)。
@@ -462,7 +462,7 @@
 
     <section id="install" class="nv-container nv-stack-lg" aria-labelledby="install-title" style="padding-block: var(--nv-space-8)">
       <h2 id="install-title">導入</h2>
-      <p><code>nativum.css</code> を読み込むだけです。ビルドステップもインストールスクリプトもありません。現行リリースは <strong>v0.2.1</strong> で、公式の配布チャネルは <a href="https://github.com/hnkNkm/nativum/releases">GitHub Releases</a> (<code>nativum.css</code> と <code>SHA256SUMS</code>) のみです。npm / JSR 等のパッケージはまだ発行されていませんが、取得した CSS を自分で vendoring することは自由にできます。</p>
+      <p><code>nativum.css</code> を読み込むだけです。ビルドステップもインストールスクリプトもありません。現行リリースは <strong>v0.3.0</strong> で、公式の配布チャネルは <a href="https://github.com/hnkNkm/nativum/releases">GitHub Releases</a> (<code>nativum.css</code> と <code>SHA256SUMS</code>) のみです。npm / JSR 等のパッケージはまだ発行されていませんが、取得した CSS を自分で vendoring することは自由にできます。</p>
       <ol>
         <li>Release から <code>nativum.css</code> を取得する (git clone / vendoring / npm など、配布方法は自由)</li>
         <li>サイトの静的アセットとして配置する</li>
@@ -470,7 +470,7 @@
       </ol>
       <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
         GitHub Release には <code>SHA256SUMS</code> が含まれるので、取得後に検証してください。
-        本サイトは Nix flake で nativum v0.2.1 のタグ (<code>github:hnkNkm/nativum/v0.2.1</code>) に固定し、Release と同一の <code>dist/nativum.css</code> を合成しています。
+        本サイトは Nix flake で nativum v0.3.0 のタグ (<code>github:hnkNkm/nativum/v0.3.0</code>) に固定し、Release と同一の <code>dist/nativum.css</code> を合成しています。
       </p>
       <pre><code>shasum -a 256 -c SHA256SUMS  # Linux では sha256sum -c SHA256SUMS</code></pre>
       <pre><code>&lt;link rel="stylesheet" href="assets/css/nativum.css"&gt;</code></pre>
