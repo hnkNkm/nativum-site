@@ -42,16 +42,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796827049,
-        "narHash": "sha256-W31aVvsfDdcDc8FREYB+G3v/ucOT3wCTtiaXdVJRSO4=",
+        "lastModified": 1796869803,
+        "narHash": "sha256-Bdv1WZ3Gcu7vMI54XQP4Ljcj6P+NjjjzPoX68hvuSts=",
         "owner": "hnkNkm",
         "repo": "nativum",
-        "rev": "acea5d02dfefa681f96af61d194d7a4c2ad41ecd",
+        "rev": "e4be70957737b1a422e207e2211637a410c9be76",
         "type": "github"
       },
       "original": {
         "owner": "hnkNkm",
-        "ref": "v0.3.0",
+        "ref": "v0.3.1",
         "repo": "nativum",
         "type": "github"
       }
