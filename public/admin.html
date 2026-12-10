@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nativum v0.3.0 の管理画面 dogfood デモ。.nv-shell、sticky table、CRUD フォーム、search、dialog、nativum.print を HTML と nativum.css だけで確認できます。">
+  <title>Nativum Admin — v0.3.0 管理画面 dogfood デモ</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+  <!-- このページは nativum.css のみを使う静的デモです。script / バックエンド / 保存処理はありません。 -->
+  <link rel="stylesheet" href="assets/css/nativum.css">
+</head>
+<body>
+  <a href="#main">本文へスキップ</a>
+
+  <header class="nv-container" style="padding-block: var(--nv-space-4)">
+    <nav class="nv-nav" aria-label="メインナビゲーション">
+      <strong>Nativum Admin</strong>
+      <a href="index.html">サイトへ戻る</a>
+      <a href="admin.html" aria-current="page">管理画面デモ</a>
+      <span class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">HTML + nativum.css のみ</span>
+    </nav>
+  </header>
+
+  <div class="nv-container nv-shell" style="padding-block: var(--nv-space-4) var(--nv-space-8)">
+    <nav aria-label="管理画面セクション">
+      <div class="nv-stack-sm">
+        <strong>プロジェクト</strong>
+        <a href="#projects" aria-current="location">一覧</a>
+        <a href="#project-detail">詳細</a>
+        <a href="#project-form">作成・編集</a>
+        <a href="#delete-confirm">削除確認</a>
+        <a href="#archive">アーカイブ (空状態)</a>
+        <a href="index.html">サイトへ戻る</a>
+      </div>
+      <div class="nv-notice nv-notice-info" style="margin-block: var(--nv-space-4) 0">
+        静的 UI デモです。入力・編集・削除は保存されません。
+      </div>
+    </nav>
+
+    <main id="main" class="nv-stack-lg">
+      <section class="nv-cluster nv-cluster-between" aria-labelledby="page-title">
+        <div class="nv-stack-sm">
+          <h1 id="page-title" style="margin-block-end: 0">プロジェクト管理</h1>
+          <p class="nv-text-muted" style="margin-block: 0">
+            Nativum v0.3.0 の管理画面 dogfood デモ — 静的な CRUD リファレンス
+          </p>
+        </div>
+        <a href="#project-form">新規プロジェクトを作成</a>
+      </section>
+
+      <div class="nv-notice nv-notice-info">
+        <strong>このページは静的 UI デモです。</strong>
+        JavaScript・バックエンド・保存処理はありません。フォーム、検索、ページ送り、削除ボタンはデータを変更しません。
+        印刷プレビューでは、v0.3.0 の <code>nativum.print</code> 層によりヘッダーナビ・ツールバー・ページ送り・
+        shell のサイドバーが非表示になり、sticky ヘッダーが解除され、カードと表の行がページ分割されにくくなります。
+        印刷ボタンは置かず、ブラウザの印刷プレビューを確認に使います。
+      </div>
+
+      <section id="projects" class="nv-stack-sm" aria-labelledby="projects-title">
+        <div class="nv-cluster nv-cluster-between">
+          <div class="nv-stack-sm">
+            <h2 id="projects-title">プロジェクト一覧</h2>
+            <p class="nv-text-muted" style="margin-block: 0">長い一覧をスクロールできる、sticky ヘッダー付きの表です。</p>
+          </div>
+          <p class="nv-text-muted" style="margin-block: 0; font-size: var(--nv-font-size-sm)">
+            <output id="result-count" for="project-search project-status">全 24 件中 1–24 件を表示</output>
+            (サーバーレンダリング値・このデモでは固定)
+          </p>
+        </div>
+
+        <div class="nv-toolbar">
+          <search aria-label="プロジェクト検索">
+            <form action="admin.html#projects" method="get" class="nv-cluster" style="margin-block-end: 0">
+              <label for="project-search">検索</label>
+              <input id="project-search" name="q" type="search" placeholder="プロジェクト名" aria-describedby="search-hint">
+              <button type="submit">検索</button>
+            </form>
+          </search>
+          <span class="nv-text-muted" id="search-hint" style="font-size: var(--nv-font-size-sm)">デモでは絞り込みません</span>
+          <a href="#project-form">新規作成</a>
+          <a href="#projects">一覧に戻る</a>
+        </div>
+
+        <div class="nv-table-scroll nv-table-sticky">
+          <table class="nv-table-striped">
+            <caption>プロジェクト一覧 (静的サンプル、24 件)</caption>
+            <thead>
+              <tr>
+                <th scope="col">プロジェクト</th>
+                <th scope="col">オーナー</th>
+                <th scope="col">状態</th>
+                <th scope="col">更新日</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#project-detail">nativum</a></th>
+                <td>田中 花子</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-12-08">2026-12-08</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">コーポレートサイト</a></th>
+                <td>山田 太郎</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-12-05">2026-12-05</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">顧客ポータル</a></th>
+                <td>佐藤 次郎</td>
+                <td><span class="nv-badge nv-badge-primary">レビュー中</span></td>
+                <td><time datetime="2026-12-04">2026-12-04</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">請求書ワークフロー</a></th>
+                <td>鈴木 一郎</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-12-03">2026-12-03</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">社内ナレッジ</a></th>
+                <td>高橋 美咲</td>
+                <td><span class="nv-badge">下書き</span></td>
+                <td><time datetime="2026-12-02">2026-12-02</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">採用サイト</a></th>
+                <td>伊藤 健司</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-11-30">2026-11-30</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">イベント受付</a></th>
+                <td>渡辺 由紀</td>
+                <td><span class="nv-badge nv-badge-danger">停止中</span></td>
+                <td><time datetime="2026-11-28">2026-11-28</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">パートナー管理</a></th>
+                <td>中村 拓也</td>
+                <td><span class="nv-badge nv-badge-warning">招待中</span></td>
+                <td><time datetime="2026-11-27">2026-11-27</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">品質ダッシュボード</a></th>
+                <td>小林 沙耶</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-11-25">2026-11-25</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">ドキュメント検索</a></th>
+                <td>加藤 大輔</td>
+                <td><span class="nv-badge nv-badge-primary">レビュー中</span></td>
+                <td><time datetime="2026-11-22">2026-11-22</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">在庫アラート</a></th>
+                <td>吉田 麻衣</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-11-20">2026-11-20</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">問い合わせフォーム</a></th>
+                <td>山本 翔太</td>
+                <td><span class="nv-badge">下書き</span></td>
+                <td><time datetime="2026-11-18">2026-11-18</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">リリースノート</a></th>
+                <td>松本 彩</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-11-15">2026-11-15</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">監査ログビューア</a></th>
+                <td>井上 直樹</td>
+                <td><span class="nv-badge nv-badge-danger">停止中</span></td>
+                <td><time datetime="2026-11-12">2026-11-12</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">オンボーディング</a></th>
+                <td>木村 玲奈</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-11-10">2026-11-10</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">デザインシステム</a></th>
+                <td>林 悠斗</td>
+                <td><span class="nv-badge nv-badge-primary">レビュー中</span></td>
+                <td><time datetime="2026-11-08">2026-11-08</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">料金シミュレーター</a></th>
+                <td>清水 恵</td>
+                <td><span class="nv-badge">下書き</span></td>
+                <td><time datetime="2026-11-05">2026-11-05</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">パートナーFAQ</a></th>
+                <td>山口 健</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-11-01">2026-11-01</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">アクセス解析</a></th>
+                <td>森 真由</td>
+                <td><span class="nv-badge nv-badge-warning">招待中</span></td>
+                <td><time datetime="2026-10-28">2026-10-28</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">セキュリティ診断</a></th>
+                <td>池田 亮</td>
+                <td><span class="nv-badge nv-badge-danger">停止中</span></td>
+                <td><time datetime="2026-10-25">2026-10-25</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">社内報</a></th>
+                <td>橋本 千尋</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-10-20">2026-10-20</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">API リファレンス</a></th>
+                <td>石川 修</td>
+                <td><span class="nv-badge nv-badge-primary">レビュー中</span></td>
+                <td><time datetime="2026-10-18">2026-10-18</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">顧客アンケート</a></th>
+                <td>前田 優</td>
+                <td><span class="nv-badge">下書き</span></td>
+                <td><time datetime="2026-10-15">2026-10-15</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#project-detail">リスク台帳</a></th>
+                <td>藤田 誠</td>
+                <td><span class="nv-badge nv-badge-success">稼働中</span></td>
+                <td><time datetime="2026-10-12">2026-10-12</time></td>
+                <td><a href="#project-detail">詳細</a> / <a href="#project-form">編集</a> / <a href="#delete-confirm">削除</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav aria-label="プロジェクト一覧のページ送り">
+          <ul class="nv-pagination">
+            <li><span>前へ</span></li>
+            <li><span aria-current="page">1</span></li>
+            <li><a href="?page=2#projects">2</a></li>
+            <li><a href="?page=3#projects">3</a></li>
+            <li><span aria-hidden="true">…</span></li>
+            <li><a href="?page=2#projects">次へ</a></li>
+          </ul>
+        </nav>
+        <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+          検索とページ送りは静的参照です。クエリを付けても同じ 24 行を表示し、データは変わりません。
+        </p>
+      </section>
+
+      <section id="project-detail" class="nv-card" aria-labelledby="project-detail-title">
+        <h2 id="project-detail-title">プロジェクト詳細: nativum</h2>
+        <dl>
+          <dt>プロジェクト ID</dt>
+          <dd><code>prj-001</code></dd>
+          <dt>オーナー</dt>
+          <dd>田中 花子</dd>
+          <dt>状態</dt>
+          <dd><span class="nv-badge nv-badge-success">稼働中</span></dd>
+          <dt>公開範囲</dt>
+          <dd>社内</dd>
+          <dt>作成日</dt>
+          <dd><time datetime="2026-04-12">2026-04-12</time></dd>
+          <dt>更新日</dt>
+          <dd><time datetime="2026-12-08">2026-12-08</time></dd>
+          <dt>説明</dt>
+          <dd>Nativum の公式サイトと管理画面 dogfood をまとめたプロジェクト。HTML と nativum.css だけで構成されています。</dd>
+        </dl>
+        <div class="nv-cluster">
+          <a href="#project-form">このプロジェクトを編集</a>
+          <a href="#delete-confirm">削除確認へ</a>
+        </div>
+      </section>
+
+      <section id="project-form" class="nv-card" aria-labelledby="project-form-title">
+        <h2 id="project-form-title">プロジェクトの作成・編集 (編集状態のサンプル)</h2>
+        <p class="nv-text-muted">
+          新規作成時はサーバーが空の値で同じフォームをレンダリングします。このデモは GET でページを再読み込みするだけで、データを送信・保存しません。
+          本番では <code>method="post"</code> + サーバー側の検証・認可・再レンダリングが必要です。
+        </p>
+        <div class="nv-notice nv-notice-warning" style="margin-block-end: var(--nv-space-4)">
+          デモ用フォームです。送信しても保存されません。ネイティブ検証とサーバー側エラー表示のマークアップ例として確認してください。
+        </div>
+        <form action="admin.html#project-form" method="get">
+          <fieldset>
+            <legend>基本情報</legend>
+            <div class="nv-field">
+              <label for="project-name">プロジェクト名 <span class="nv-text-muted">(必須)</span></label>
+              <input id="project-name" name="name" type="text" value="nativum" required minlength="3" aria-describedby="project-name-hint">
+              <span class="nv-field-hint" id="project-name-hint">3 文字以上。サイト内で一意にします。</span>
+            </div>
+            <div class="nv-field">
+              <label for="project-slug">スラッグ</label>
+              <input id="project-slug" name="slug" type="text" value="nativum" required pattern="[a-z0-9-]+" aria-invalid="true" aria-describedby="project-slug-hint project-slug-error">
+              <span class="nv-field-hint" id="project-slug-hint">小文字英数字とハイフンのみ。</span>
+              <span class="nv-field-error" id="project-slug-error">このスラッグは既に使われています (サーバー検証エラーの表示例)。</span>
+            </div>
+            <div class="nv-field">
+              <label for="project-owner">オーナー</label>
+              <input id="project-owner" name="owner" type="text" list="owner-suggestions" value="田中 花子" required aria-describedby="project-owner-hint">
+              <datalist id="owner-suggestions">
+                <option value="田中 花子"></option>
+                <option value="山田 太郎"></option>
+                <option value="佐藤 次郎"></option>
+                <option value="鈴木 一郎"></option>
+                <option value="高橋 美咲"></option>
+              </datalist>
+              <span class="nv-field-hint" id="project-owner-hint">候補から選択するか、自由入力できます。</span>
+            </div>
+            <div class="nv-field">
+              <label for="project-status">状態</label>
+              <select id="project-status" name="status">
+                <option value="active" selected>稼働中</option>
+                <option value="review">レビュー中</option>
+                <option value="draft">下書き</option>
+                <option value="paused">停止中</option>
+              </select>
+            </div>
+            <div class="nv-field">
+              <label for="project-start">開始日</label>
+              <input id="project-start" name="start" type="date" value="2026-04-12">
+            </div>
+            <div class="nv-field">
+              <label for="project-description">説明</label>
+              <textarea id="project-description" name="description" rows="4" maxlength="500">Nativum の公式サイトと管理画面 dogfood をまとめたプロジェクトです。</textarea>
+            </div>
+            <div class="nv-field">
+              <label for="project-attachment">添付ファイル (デモ)</label>
+              <input id="project-attachment" name="attachment" type="file" accept=".md,.txt,.pdf,image/png,image/jpeg" aria-describedby="project-attachment-hint">
+              <span class="nv-field-hint" id="project-attachment-hint"><code>::file-selector-button</code> は nativum.css がスタイルします。このデモではアップロードされません。</span>
+            </div>
+          </fieldset>
+          <div class="nv-cluster">
+            <button class="nv-primary" type="submit">デモ送信 (GET)</button>
+            <button type="reset">入力をリセット</button>
+            <a href="#projects">キャンセル</a>
+          </div>
+        </form>
+      </section>
+
+      <section id="delete-confirm" class="nv-card" aria-labelledby="delete-confirm-title">
+        <h2 id="delete-confirm-title">削除の確認 (通常の確認セクション)</h2>
+        <p>
+          <strong>nativum</strong> を削除する確認です。このデモはデータを削除しません。本番では確認ページへ遷移し、
+          確認後に <code>method="post"</code> でサーバーへ送信します。
+        </p>
+        <p class="nv-text-muted">
+          一覧の「削除」リンクはこのセクションへ移動します。ここが通常の確認経路 (fallback) です。
+          対応環境では、次のボタンでネイティブ <code>&lt;dialog&gt;</code> + <code>commandfor</code> の確認ダイアログも開けます。
+        </p>
+        <div class="nv-cluster">
+          <button class="nv-danger" type="button" commandfor="delete-dialog" command="show-modal">確認ダイアログを開く (Enhancement)</button>
+          <button type="button" disabled aria-describedby="delete-disabled-hint">削除する (デモでは無効)</button>
+          <a href="#projects">キャンセルして一覧へ戻る</a>
+        </div>
+        <p class="nv-field-hint" id="delete-disabled-hint">
+          静的デモのため送信先がありません。本番では CSRF 対策とサーバー側の認可を含む POST フォームに置き換えます。
+        </p>
+      </section>
+
+      <section id="archive" class="nv-card" aria-labelledby="archive-title">
+        <div class="nv-cluster nv-cluster-between">
+          <h2 id="archive-title">アーカイブ済みプロジェクト</h2>
+          <span class="nv-badge">0 件</span>
+        </div>
+        <p class="nv-text-muted">
+          該当するプロジェクトはありません。アーカイブすると、ここに読み取り専用の一覧が表示されます。
+        </p>
+        <a href="#projects">プロジェクト一覧へ戻る</a>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="delete-dialog" style="margin: auto">
+    <header>
+      <h2>プロジェクトを削除しますか?</h2>
+    </header>
+    <p><strong>nativum</strong> を削除する確認です。この操作はデモのため実行されません。</p>
+    <p class="nv-text-muted">
+      本番では、このダイアログ内のボタンから非表示の <code>method="post"</code> フォームを送信するか、
+      通常の確認ページへ遷移します。ダイアログは補助経路であり、唯一の削除経路にはしません。
+    </p>
+    <footer>
+      <button commandfor="delete-dialog" command="close">キャンセル</button>
+      <button class="nv-danger" type="button" disabled>削除する (デモでは無効)</button>
+    </footer>
+  </dialog>
+
+  <footer class="nv-container" style="padding-block: var(--nv-space-8)">
+    <p class="nv-text-muted" style="font-size: var(--nv-font-size-sm)">
+      Nativum v0.3.0 dogfood demo — HTML + <code>nativum.css</code> のみ。JavaScript・バックエンド・保存処理はありません。
+      <a href="index.html">サイトへ戻る</a>
+    </p>
+  </footer>
+</body>
+</html>

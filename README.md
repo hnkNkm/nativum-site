@@ -7,7 +7,8 @@ HTML + `nativum.css` のみで構成され、**実行時 JavaScript はゼロ** 
 
 ```text
 public/
-├── index.html                 # サイト本体 (1ページ)
+├── index.html                 # ランディングページ (1ページ)
+├── admin.html                 # v0.3.0 dogfood 管理画面デモ (nativum.css のみ)
 └── assets/
     ├── css/site.css           # トークン上書き + サイト固有スタイルのみ
     └── img/
@@ -35,6 +36,36 @@ nix run .#serve -- 9000  # ポート指定
 ```sh
 nix build                # result/ にサイト一式 (nativum.css 込み) ができる
 ```
+
+## Dogfood demo (v0.3.0)
+
+`public/admin.html` は、Nativum v0.3.0 の管理画面 API を実際のページで確認する静的な dogfood デモです。`index.html` のヘッダーナビ「管理デモ」から開けます。このページは `nativum.css` のみを読み込み、**JavaScript・バックエンド・保存処理を持ちません**。`<script>`、インラインイベントハンドラ、`javascript:` URL はありません。
+
+- `.nv-shell` — サイドバー + `main` の 2 列。狭幅では 1 列に積む。off-canvas や focus trap は使わない
+- `.nv-table-scroll.nv-table-sticky` + `.nv-table-striped` — `<caption>` / `th scope` 付きの 24 行の表。既定の `max-height: 70vh` で縦スクロールし、先頭ヘッダーが sticky になる
+- CRUD パターン — 一覧、`.nv-toolbar` (検索 + 操作)、`.nv-pagination`、作成・編集フォーム、notice、badge、空状態、削除確認
+- ネイティブフォーム — `label` / `for`、必須・`minlength`・`pattern` による検証、`aria-invalid` + `.nv-field-error` のサーバーエラー表示例
+- file input — nativum.css の `input[type="file"]::file-selector-button` が適用される
+- `<search>` + `input type="search"` — 検索ランドマーク。絞り込みはせず、GET で再読み込みするだけ
+- `<datalist>` — オーナー入力の候補
+- `<output>` — サーバーレンダリング値として固定表示 (JS では更新しない)
+- `dl` / `dt` / `dd` — プロジェクト詳細
+- `<dialog>` + `commandfor` — 削除確認。一覧の「削除」リンクは通常の確認セクションへ移動し、dialog は補助経路
+- `nativum.print` — 印刷時にヘッダーナビ `.nv-nav`、`.nv-toolbar`、`.nv-pagination`、shell のサイドバーが非表示になり、sticky が解除され、カードと表の行がページ分割されにくくなる
+
+デモのフォームは `method="get"` で、保存されないことをページ上に明記しています。本番の作成・編集・削除は `method="post"` + サーバー側の検証・認可・再レンダリングで実装してください。削除確認の dialog も、通常の確認ページ / POST フォームを置き換えるものではありません。
+
+本番のフォームは次の形です (このサイトには送信先がないため、デモでは GET にしています)。
+
+```html
+<form action="/projects" method="post">
+  <label for="name">プロジェクト名</label>
+  <input id="name" name="name" type="text" required>
+  <button class="nv-primary" type="submit">保存</button>
+</form>
+```
+
+印刷はボタンではなくブラウザの印刷プレビューで確認します。`./serve.sh` または `nix run .#serve` でビルド成果物を開き、`admin.html` から印刷プレビューを表示してください。
 
 ## nativum.css の更新
 
