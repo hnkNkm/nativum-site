@@ -8,9 +8,37 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
   <!-- このページは nativum.css のみを使う静的デモです。script / バックエンド / 保存処理はありません。 -->
   <link rel="stylesheet" href="assets/css/nativum.css">
+  <style>
+    /* skip link の画面外配置と印刷非表示だけをページ固有の最小CSSで扱う。 */
+    .admin-skip-link {
+      position: absolute;
+      inset-block-start: var(--nv-space-4);
+      inset-inline-start: var(--nv-space-4);
+      z-index: 100;
+      padding: var(--nv-space-2) var(--nv-space-4);
+      color: var(--nv-color-text);
+      background-color: var(--nv-color-surface);
+      border: var(--nv-border-width) solid var(--nv-color-border-strong);
+      border-radius: var(--nv-radius-md);
+      box-shadow: var(--nv-shadow-md);
+      transform: translateY(-200%);
+    }
+
+    .admin-skip-link:focus-visible {
+      outline: var(--nv-focus-ring-width) solid var(--nv-color-primary);
+      outline-offset: var(--nv-focus-ring-offset);
+      transform: none;
+    }
+
+    @media print {
+      .admin-skip-link {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a href="#main">本文へスキップ</a>
+  <a class="admin-skip-link" href="#main">本文へスキップ</a>
 
   <header class="nv-container" style="padding-block: var(--nv-space-4)">
     <nav class="nv-nav" aria-label="メインナビゲーション">
@@ -308,7 +336,7 @@
       <section id="project-form" class="nv-card" aria-labelledby="project-form-title">
         <h2 id="project-form-title">プロジェクトの作成・編集 (編集状態のサンプル)</h2>
         <p class="nv-text-muted">
-          新規作成時はサーバーが空の値で同じフォームをレンダリングします。このデモは GET でページを再読み込みするだけで、データを送信・保存しません。
+          新規作成時はサーバーが空の値で同じフォームをレンダリングします。このデモは GET でフォーム値を URL のクエリ文字列として送信し、ページを再読み込みしますが、保存はされません。
           本番では <code>method="post"</code> + サーバー側の検証・認可・再レンダリングが必要です。
         </p>
         <div class="nv-notice nv-notice-warning" style="margin-block-end: var(--nv-space-4)">
@@ -404,9 +432,9 @@
     </main>
   </div>
 
-  <dialog id="delete-dialog" style="margin: auto">
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title" style="margin: auto">
     <header>
-      <h2>プロジェクトを削除しますか?</h2>
+      <h2 id="delete-dialog-title">プロジェクトを削除しますか?</h2>
     </header>
     <p><strong>nativum</strong> を削除する確認です。この操作はデモのため実行されません。</p>
     <p class="nv-text-muted">
