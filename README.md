@@ -8,7 +8,7 @@ HTML + `nativum.css` のみで構成され、**実行時 JavaScript はゼロ** 
 ```text
 public/
 ├── index.html                 # ランディングページ (1ページ)
-├── admin.html                 # v0.3.0 dogfood 管理画面デモ (nativum.css のみ)
+├── admin.html                 # v0.3.1 dogfood 管理画面デモ (nativum.css のみ)
 └── assets/
     ├── css/site.css           # トークン上書き + サイト固有スタイルのみ
     └── img/
@@ -19,7 +19,7 @@ serve.sh                       # ローカル確認用サーバー
 .github/workflows/pages.yml    # GitHub Pages デプロイ (Nix build → upload)
 ```
 
-`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input としてバージョン固定**します。現在は公式リリース Nativum v0.3.0 のタグ (`github:hnkNkm/nativum/v0.3.0`) に固定し、ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
+`nativum.css` はリポジトリにコミットせず、**Nativum の git リポジトリを Nix flake input としてバージョン固定**します。現在は公式リリース Nativum v0.3.1 のタグ (`github:hnkNkm/nativum/v0.3.1`) に固定し、ビルド時に input ソースの `dist/nativum.css` を `public/` に合成します。
 
 ## 開発
 
@@ -37,9 +37,9 @@ nix run .#serve -- 9000  # ポート指定
 nix build                # result/ にサイト一式 (nativum.css 込み) ができる
 ```
 
-## Dogfood demo (v0.3.0)
+## Dogfood demo (v0.3.1)
 
-`public/admin.html` は、Nativum v0.3.0 の管理画面 API を実際のページで確認する静的な dogfood デモです。`index.html` のヘッダーナビ「管理デモ」から開けます。このページは `nativum.css` のみを読み込み、**JavaScript・バックエンド・保存処理を持ちません**。`<script>`、インラインイベントハンドラ、`javascript:` URL はありません。
+`public/admin.html` は、Nativum v0.3.1 の管理画面 API を実際のページで確認する静的な dogfood デモです。`index.html` のヘッダーナビ「管理デモ」から開けます。このページは `nativum.css` のみを読み込み、**JavaScript・バックエンド・保存処理を持ちません**。`<script>`、インラインイベントハンドラ、`javascript:` URL はありません。
 
 - `.nv-shell` — サイドバー + `main` の 2 列。狭幅では 1 列に積む。off-canvas や focus trap は使わない
 - `.nv-table-scroll.nv-table-sticky` + `.nv-table-striped` — `<caption>` / `th scope` 付きの 24 行の表。既定の `max-height: 70vh` で縦スクロールし、先頭ヘッダーが sticky になる
