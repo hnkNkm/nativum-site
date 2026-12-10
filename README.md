@@ -46,14 +46,14 @@ nix build                # result/ にサイト一式 (nativum.css 込み) が�
 - CRUD パターン — 一覧、`.nv-toolbar` (検索 + 操作)、`.nv-pagination`、作成・編集フォーム、notice、badge、空状態、削除確認
 - ネイティブフォーム — `label` / `for`、必須・`minlength`・`pattern` による検証、`aria-invalid` + `.nv-field-error` のサーバーエラー表示例
 - file input — nativum.css の `input[type="file"]::file-selector-button` が適用される
-- `<search>` + `input type="search"` — 検索ランドマーク。絞り込みはせず、GET で再読み込みするだけ
+- `<search>` + `input type="search"` — 検索ランドマーク。絞り込みはせず、GET でクエリを付けて再読み込みするだけ
 - `<datalist>` — オーナー入力の候補
 - `<output>` — サーバーレンダリング値として固定表示 (JS では更新しない)
 - `dl` / `dt` / `dd` — プロジェクト詳細
 - `<dialog>` + `commandfor` — 削除確認。一覧の「削除」リンクは通常の確認セクションへ移動し、dialog は補助経路
 - `nativum.print` — 印刷時にヘッダーナビ `.nv-nav`、`.nv-toolbar`、`.nv-pagination`、shell のサイドバーが非表示になり、sticky が解除され、カードと表の行がページ分割されにくくなる
 
-デモのフォームは `method="get"` で、保存されないことをページ上に明記しています。本番の作成・編集・削除は `method="post"` + サーバー側の検証・認可・再レンダリングで実装してください。削除確認の dialog も、通常の確認ページ / POST フォームを置き換えるものではありません。
+デモのフォームは `method="get"` で、入力値は URL のクエリとして送信されますが保存されません。その旨をページ上に明記しています。本番の作成・編集・削除は `method="post"` + サーバー側の検証・認可・再レンダリングで実装してください。削除確認の dialog も、通常の確認ページ / POST フォームを置き換えるものではありません。
 
 本番のフォームは次の形です (このサイトには送信先がないため、デモでは GET にしています)。
 
